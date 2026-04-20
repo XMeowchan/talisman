@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鼠绘符箓 Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23d6b23e'/%3E%3Cpath d='M16 4l7 9h-5l7 13-13-11h6z' fill='%23d93119'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="workspace" aria-label="画符区域">
+      <div class="status-bar">
+        <div>
+          <p class="eyebrow">鼠绘符箓</p>
+          <h1 id="targetName">雷符</h1>
+        </div>
+        <div class="score-box">
+          <span>契合度</span>
+          <strong id="scoreText">--</strong>
+        </div>
+      </div>
+
+      <canvas id="talismanCanvas" width="520" height="760" aria-label="符纸画布"></canvas>
+
+      <div class="toolbar" aria-label="操作">
+        <button id="prevBtn" type="button">上一符</button>
+        <button id="clearBtn" type="button">重画</button>
+        <button id="nextBtn" type="button">下一符</button>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="说明和符谱">
+      <p id="feedback" class="feedback">按住鼠标或手指，在符纸中段一笔画出符胆。</p>
+
+      <div class="mode-row">
+        <button id="practiceBtn" class="active" type="button">临摹</button>
+        <button id="freeBtn" type="button">自由</button>
+      </div>
+
+      <div class="legend">
+        <h2>符谱</h2>
+        <div id="spellList" class="spell-list"></div>
+      </div>
+
+      <div class="notes">
+        <h2>规则</h2>
+        <p>玩家画的是“符胆骨架”，识别成功后自动生成完整黄符。</p>
+        <p>这个 Demo 使用架空符名和简化笔画，适合游戏原型，不直接复刻真实法符。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
